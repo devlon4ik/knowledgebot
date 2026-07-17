@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KnowledgeBot 🤖
 
-## Getting Started
+**Turn your company knowledge into an AI support assistant**
 
-First, run the development server:
+KnowledgeBot is a SaaS platform that allows companies to upload their documents and create an AI chatbot trained on their own knowledge base. The chatbot can be embedded into any website as a customer support widget.
+
+## Features
+
+- 📁 **Multi-format uploads** - PDF, DOCX, TXT, URLs, and pasted text
+- 🤖 **AI-powered answers** - Responses based only on your knowledge base
+- 💬 **ChatGPT-like playground** - Test and refine your chatbot
+- 🎨 **Customizable widget** - Match your brand colors and style
+- 📊 **Analytics** - Track conversations and satisfaction
+- 💰 **Billing** - Free, Pro, and Business plans
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
+- **Deployment:** Vercel
+
+## Quick Start
+
+### Development
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Demo Credentials
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Email: `demo@northstarcrm.com`
+- Password: `password123`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+### Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push to GitHub:
+```bash
+git remote add origin https://github.com/yourusername/knowledgebot.git
+git push -u origin main
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Import on [Vercel](https://vercel.com/new):
+   - Go to vercel.com
+   - Click "New Project"
+   - Import your GitHub repository
+   - Click "Deploy"
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Your app will be live at `https://yourproject.vercel.app`
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+knowledgebot/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx              # Landing page
+│   │   ├── auth/                 # Authentication pages
+│   │   ├── dashboard/            # App dashboard & pages
+│   │   └── onboarding/           # New user flow
+│   ├── lib/
+│   │   ├── mock-data.ts          # Demo data
+│   │   ├── auth-context.tsx      # Auth state management
+│   │   └── utils.ts              # Helper functions
+│   └── types/
+│       └── index.ts              # TypeScript interfaces
+├── public/
+└── package.json
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pricing Plans
+
+| Plan | Price | Chatbots | Documents | Messages/Month |
+|------|-------|----------|-----------|----------------|
+| Free | $0 | 1 | 5 | 100 |
+| Pro | $29/mo | 3 | 100 | 5,000 |
+| Business | $99/mo | 10 | Unlimited | 25,000 |
+
+## License
+
+MIT
+
+---
+
+Built with ❤️ using Next.js and Vercel
