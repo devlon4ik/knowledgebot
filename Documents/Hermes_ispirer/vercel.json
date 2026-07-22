@@ -1,17 +1,5 @@
 {
   "version": 2,
   "public": true,
-  "alias": "ispirer-ui-course",
-  "builds": [
-    {
-      "src": "landing-page/**",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "landing-page/$1"
-    }
-  ]
+  "alias": "ispirer-ui-course"
 }
