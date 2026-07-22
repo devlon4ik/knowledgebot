@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Start-to-Finish UI Architecture: Components & Interface Logic | Ispirer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Override with Arial as primary font (Ispirer preference) */
+        body, h1, h2, h3, h4, h5, h6, p, a, span, div, nav, section, button, input {
+            font-family: 'Arial', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="logo.png" alt="Ispirer" class="logo-img">
+                </div>
+                <div class="nav-links">
+                    <a href="#course">Course</a>
+                    <a href="#curriculum">Curriculum</a>
+                    <a href="#approach">Approach</a>
+                    <a href="#enroll" class="btn btn-primary">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Self-Paced Course</div>
+                <h1 class="hero-title">
+                    A Start-to-Finish<br>
+                    <span class="gradient-text">UI Architecture:</span><br>
+                    Components & Interface Logic
+                </h1>
+                <p class="hero-subtitle">
+                    Master the complete process of transforming legacy interfaces into modern, 
+                    component-based design systems. Learn to analyze, plan, and rebuild UIs 
+                    with professional architecture.
+                </p>
+                <div class="hero-cta">
+                    <a href="#enroll" class="btn btn-primary btn-large">Start Learning</a>
+                    <a href="#curriculum" class="btn btn-secondary btn-large">View Curriculum</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Lessons</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Access</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card hero-card-1">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="8" fill="currentColor" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <div class="card-label">Pattern View</div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <line x1="8" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="card-label">Layout Grid</div>
+                </div>
+                <div class="hero-card hero-card-3">
+                    <div class="card-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 24L20 32L36 16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-label">Components</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-gradient"></div>
+    </section>
+
+    <!-- Problem Statement Section -->
+    <section class="section problem" id="problem">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The Common Mistake</h2>
+                <p class="section-subtitle">Why most UI redesigns fail from the start</p>
+            </div>
+            <div class="problem-intro">
+                <div class="problem-quote">
+                    <div class="quote-icon">"</div>
+                    <p>Сначала смотрим на старый экран, а не на компоненты. Наша первая задача — понять, что происходит на экране клиента, а затем приходим к аккуратному и понятному виду.</p>
+                </div>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card wrong">
+                    <div class="problem-icon">✕</div>
+                    <h3>Wrong Approach</h3>
+                    <p>Immediately searching for components: "Which MudBlazor component should I put here?"</p>
+                    <ul class="problem-list">
+                        <li>Focuses on individual elements</li>
+                        <li>Misses the big picture</li>
+                        <li>Creates inconsistent layouts</li>
+                        <li>Breaks user workflows</li>
+                    </ul>
+                </div>
+                <div class="problem-divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">VS</div>
+                </div>
+                <div class="problem-card right">
+                    <div class="problem-icon">✓</div>
+                    <h3>Right Approach</h3>
+                    <p>First understand what happens on the client's screen, then preserve logic and structure</p>
+                    <ul class="problem-list">
+                        <li>Analyze semantic blocks</li>
+                        <li>Understand user workflows</li>
+                        <li>Preserve spatial relationships</li>
+                        <li>Then select components</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="section methodology" id="approach">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our 7-Step Methodology</h2>
+                <p class="section-subtitle">A proven process for UI transformation</p>
+            </div>
+            <div class="process-diagram">
+                <div class="diagram-stage">
+                    <div class="stage-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <line x1="8" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="28" cy="14" r="3" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="stage-label">Legacy Screen</div>
+                </div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-stage">
+                    <div class="stage-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 8V16M24 32V40M8 24H16M32 24H40" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="stage-label">Analyze</div>
+                </div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-stage">
+                    <div class="stage-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="6" y="6" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <rect x="26" y="6" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <rect x="6" y="26" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <rect x="26" y="26" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="stage-label">Structure</div>
+                </div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-stage active">
+                    <div class="stage-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M12 24L20 32L36 16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="36" cy="16" r="8" fill="currentColor" opacity="0.2"/>
+                        </svg>
+                    </div>
+                    <div class="stage-label">Components</div>
+                </div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-stage">
+                    <div class="stage-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="12" y="8" width="24" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <line x1="16" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="2"/>
+                            <line x1="16" y1="24" x2="32" y2="24" stroke="currentColor" stroke-width="2"/>
+                            <line x1="16" y1="32" x2="28" y2="32" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="stage-label">Modern UI</div>
+                </div>
+            </div>
+            <div class="methodology-timeline">
+                <div class="method-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Analyze the Legacy Screen</h3>
+                        <p>Understand what the user does on this screen. Identify the main workflow and user goals.</p>
+                    </div>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Find Semantic Groups</h3>
+                        <p>Identify logical blocks: what relates to what? Group by function, not by visual appearance.</p>
+                    </div>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Preserve Client Logic</h3>
+                        <p>Don't move elements without reason. Respect years of user muscle memory and workflow optimization.</p>
+                    </div>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Build Large Blocks & Columns</h3>
+                        <p>Define major areas: what's primary? What's secondary? What should be adjacent?</p>
+                    </div>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <h3>Establish Visual Rhythm</h3>
+                        <p>Create consistent spacing: elements within cards closer than between cards, sections further apart.</p>
+                    </div>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">06</div>
+                    <div class="step-content">
+                        <h3>Select MudBlazor Components</h3>
+                        <p>Now choose components: Radio buttons for single choice, Input for numbers, Select for dropdowns, Table for data sets.</p>
+                    </div>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">07</div>
+                    <div class="step-content">
+                        <h3>Final Consistency Check</h3>
+                        <p>Verify typography, sizing, spacing, alignment, actions, and color usage across the entire interface.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Principles Section -->
+    <section class="section principles" id="principles">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Core Principles</h2>
+                <p class="section-subtitle">The foundation of professional UI architecture</p>
+            </div>
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect x="8" y="8" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <line x1="8" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Visual Hierarchy</h3>
+                    <p>Block size should reflect importance and information density. Pattern View gets the most space as the primary work area.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="2"/>
+                            <line x1="20" y1="8" x2="20" y2="32" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Consistent Spacing</h3>
+                    <p>8px between title and field, 16px between fields, 24px between blocks. Rhythm creates professionalism.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M8 20L16 28L32 12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Component Purpose</h3>
+                    <p>Not every button should scream for attention. Style elements according to their importance in the workflow.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect x="6" y="10" width="28" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <line x1="10" y1="18" x2="26" y2="18" stroke="currentColor" stroke-width="2"/>
+                            <line x1="10" y1="24" x2="22" y2="24" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Composition & Alignment</h3>
+                    <p>Related elements share alignment lines. Create visual order through positioning, not just borders.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="26" cy="26" r="6" stroke="currentColor" stroke-width="2"/>
+                            <line x1="18" y1="18" x2="22" y2="22" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Inheritance & Consistency</h3>
+                    <p>Use existing product screens as references. Maintain consistency across the entire application.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M10 20C10 14 14 10 20 10C26 10 30 14 30 20C30 26 26 30 20 30C14 30 10 26 10 20Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M20 14V26M14 20H26" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>12-Column Grid</h3>
+                    <p>Design for responsiveness from the start. Define content structure first, then adapt to breakpoints.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="section curriculum" id="curriculum">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Course Curriculum</h2>
+                <p class="section-subtitle">Everything you need to master UI architecture</p>
+            </div>
+            <div class="curriculum-grid">
+                <div class="module-card">
+                    <div class="module-badge">Module 1</div>
+                    <h3>Screen Analysis</h3>
+                    <p>Learn to read legacy interfaces like a pro. Identify semantic blocks, understand user workflows, and map information architecture.</p>
+                    <ul class="module-topics">
+                        <li>Reading the client's screen</li>
+                        <li>Finding semantic blocks</li>
+                        <li>Understanding spatial relationships</li>
+                        <li>Preserving user logic</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-badge">Module 2</div>
+                    <h3>Layout Architecture</h3>
+                    <p>Master the art of structuring interfaces. Define major areas, establish hierarchy, and create logical column layouts.</p>
+                    <ul class="module-topics">
+                        <li>Defining large blocks</li>
+                        <li>Column planning</li>
+                        <li>Visual weight distribution</li>
+                        <li>Grid system fundamentals</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-badge">Module 3</div>
+                    <h3>Visual Rhythm</h3>
+                    <p>Create professional interfaces through consistent spacing and rhythm. Learn the 8px system and hierarchical grouping.</p>
+                    <ul class="module-topics">
+                        <li>Spacing systems</li>
+                        <li>Visual hierarchy</li>
+                        <li>Grouping through proximity</li>
+                        <li>Consistency patterns</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-badge">Module 4</div>
+                    <h3>Component Selection</h3>
+                    <p>Choose the right MudBlazor components for every task. Match component capabilities to user needs.</p>
+                    <ul class="module-topics">
+                        <li>Radio buttons vs Select</li>
+                        <li>Input fields and validation</li>
+                        <li>Tables and data display</li>
+                        <li>Action buttons hierarchy</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-badge">Module 5</div>
+                    <h3>Component Styling</h3>
+                    <p>Style components according to their importance. Create visual distinction without clutter.</p>
+                    <ul class="module-topics">
+                        <li>Visual weight assignment</li>
+                        <li>Button hierarchy</li>
+                        <li>Icon signifiers</li>
+                        <li>Error states and feedback</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-badge">Module 6</div>
+                    <h3>Design Inheritance</h3>
+                    <p>Leverage existing patterns. Build on what works and maintain consistency across the product.</p>
+                    <ul class="module-topics">
+                        <li>Finding reference screens</li>
+                        <li>Pattern matching</li>
+                        <li>Design system consistency</li>
+                        <li>Team alignment</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-badge">Module 7</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Final consistency checks. Typography, sizing, spacing, alignment, and color usage verification.</p>
+                    <ul class="module-topics">
+                        <li>Typography audit</li>
+                        <li>Spacing verification</li>
+                        <li>Alignment checks</li>
+                        <li>Color usage review</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <div class="module-badge">Module 8</div>
+                    <h3>Practical Application</h3>
+                    <p>Apply everything to the Pattern Draw screen. Complete transformation from legacy to modern UI.</p>
+                    <ul class="module-topics">
+                        <li>Pattern Draw case study</li>
+                        <li>Component assembly</li>
+                        <li>Design tokens</li>
+                        <li>Responsive implementation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Tokens Section -->
+    <section class="section tokens" id="tokens">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Design Tokens</h2>
+                <p class="section-subtitle">The atomic building blocks of your interface</p>
+            </div>
+            <div class="tokens-content">
+                <div class="token-explanation">
+                    <p>Design tokens are a unified set of base values that define the visual appearance of an interface. They are the variables of design.</p>
+                    <p><strong>How it works:</strong> Change one token value, and the changes automatically apply across the entire interface.</p>
+                    <div class="token-benefits">
+                        <div class="token-benefit">
+                            <div class="benefit-icon">✓</div>
+                            <span>Consistency across all screens</span>
+                        </div>
+                        <div class="token-benefit">
+                            <div class="benefit-icon">✓</div>
+                            <span>Easy theme switching</span>
+                        </div>
+                        <div class="token-benefit">
+                            <div class="benefit-icon">✓</div>
+                            <span>Maintainable design system</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="token-grid">
+                    <div class="token-card">
+                        <h4>Colors</h4>
+                        <div class="token-swatch" style="background: #000000;">
+                            <span>Primary</span>
+                        </div>
+                        <div class="token-swatch" style="background: #CC0000;">
+                            <span>Accent</span>
+                        </div>
+                        <div class="token-swatch" style="background: #FFFFFF;">
+                            <span>Surface</span>
+                        </div>
+                        <div class="token-swatch" style="background: #F5F5F5;">
+                            <span>Background</span>
+                        </div>
+                    </div>
+                    <div class="token-card">
+                        <h4>Typography</h4>
+                        <div class="token-type-sample token-h1">H1 Heading</div>
+                        <div class="token-type-sample token-h2">H2 Heading</div>
+                        <div class="token-type-sample token-body">Body text sample</div>
+                        <div class="token-type-sample token-caption">Caption text</div>
+                    </div>
+                    <div class="token-card">
+                        <h4>Spacing</h4>
+                        <div class="spacing-demo">
+                            <div class="spacing-bar" style="width: 8px;">8px</div>
+                            <div class="spacing-bar" style="width: 16px;">16px</div>
+                            <div class="spacing-bar" style="width: 24px;">24px</div>
+                            <div class="spacing-bar" style="width: 32px;">32px</div>
+                        </div>
+                    </div>
+                    <div class="token-card">
+                        <h4>Grid System</h4>
+                        <div class="grid-visual">
+                            <div class="grid-column"></div>
+                            <div class="grid-column"></div>
+                            <div class="grid-column"></div>
+                            <div class="grid-column"></div>
+                            <div class="grid-column"></div>
+                            <div class="grid-column"></div>
+                        </div>
+                        <p class="grid-label">12-column responsive grid</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta" id="enroll">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2>Ready to Master UI Architecture?</h2>
+                    <p>Join thousands of developers who have transformed their approach to interface design.</p>
+                    <div class="cta-features">
+                        <div class="cta-feature">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Lifetime access to all lessons</span>
+                        </div>
+                        <div class="cta-feature">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Real-world case studies</span>
+                        </div>
+                        <div class="cta-feature">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Component library templates</span>
+                        </div>
+                        <div class="cta-feature">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Design token system</span>
+                        </div>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary btn-large">Enroll Now</a>
+                        <a href="#" class="btn btn-outline btn-large">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Ispirer" class="footer-logo">
+                    <p>Database migration and UI design system experts.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Course</h4>
+                        <a href="#curriculum">Curriculum</a>
+                        <a href="#approach">Approach</a>
+                        <a href="#enroll">Enroll</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="#">About</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Privacy</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="#">Documentation</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ispirer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
